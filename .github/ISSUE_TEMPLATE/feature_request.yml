@@ -1,0 +1,31 @@
+name: Feature Request
+description: Propose a new culinary workflow, niche ingredient addition, or UX enhancement for Aubbie's Appetite.
+title: "feat: "
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or kitchen use case
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior or catalog addition
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Design constraint check
+      options:
+        - label: Preserves zero-login local-first privacy, deterministic matching, and WCAG 2.2 AA accessibility.
+          required: true

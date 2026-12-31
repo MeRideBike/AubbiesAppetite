@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report a defect, accessibility barrier, culinary data issue, or unexpected behavior in Aubbie's Appetite.
+title: "bug: "
+labels: [ "bug", "triage" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug!
+        **Security notice:** Do **not** open a public issue for security vulnerabilities — submit via [GitHub Private Vulnerability Reporting](https://github.com/MeRideBike/AubbiesAppetite/security/advisories/new).
+
+  - type: input
+    id: version
+    attributes:
+      label: App version / commit SHA
+      placeholder: "e.g. 0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device & OS
+      placeholder: "e.g. Safari on iOS 18 (375x812) / Chrome 135 on Windows 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected area
+      options:
+        - Ingredient Matcher / Search
+        - Culinary Catalog / FoodKeeper / Allergens
+        - Cook Mode / Saved / Pantry / Safety UI
+        - Accessibility / Mobile Layout
+        - Offline PWA / Service Worker
+        - Build / CI / Docs
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction steps
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I confirmed this is not a security vulnerability requiring private disclosure.
+          required: true
+        - label: I searched existing issues to avoid duplicates.
+          required: true

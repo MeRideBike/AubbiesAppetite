@@ -1,0 +1,53 @@
+:root {
+  /* Verified WCAG 2.2 AA Warm Kitchen Palette */
+  --bg-cream: #FAF6F0;
+  --bg-cream-alt: #F3ECE2;
+  --bg-card: #FFFFFF;
+
+  --ink-primary: #231C16;
+  --ink-secondary: #5C4D42;
+
+  --accent-terracotta: #A8431B;
+  --accent-terracotta-hover: #8C3513;
+  --accent-terracotta-ink: #FFFFFF;
+
+  --accent-sage: #2D5E40;
+  --accent-sage-hover: #214830;
+  --accent-sage-ink: #FFFFFF;
+
+  --badge-sage-bg: #E7F3EB;
+  --badge-sage-ink: #1E462D;
+
+  --badge-saffron-bg: #FFF3D6;
+  --badge-saffron-ink: #5C3A00;
+
+  --badge-rust-bg: #FCEAE3;
+  --badge-rust-ink: #8C2D0B;
+
+  --border-stone: #7A6B5E;
+  --border-subtle: #DDD3C7;
+
+  --toast-bg: #231C16;
+  --toast-ink: #FAF6F0;
+  --toast-action: #F4B860;
+
+  /* Typography & Layout Scale */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 2px 8px rgba(35, 28, 22, 0.08);
+  --shadow-elevated: 0 6px 20px rgba(35, 28, 22, 0.16);
+
+  --tap-min: 48px;
+  --cta-min: 52px;
+  --gap-sm: 0.5rem;
+  --gap-md: 0.875rem;
+  --gap-lg: 1.25rem;
+
+  --focus-ring: 0 0 0 2px var(--bg-cream), 0 0 0 5px var(--ink-primary);
+}
