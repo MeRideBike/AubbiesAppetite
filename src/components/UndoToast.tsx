@@ -61,7 +61,7 @@ export function UndoToast({
               onClick={onDismiss}
               onFocus={onPause}
               onBlur={onResume}
-              aria-label="Dismiss notification"
+              aria-label="Close notification"
             >
               Close
             </button>

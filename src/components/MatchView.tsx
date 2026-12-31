@@ -9,7 +9,7 @@ import type {
 } from '../contracts/index.ts';
 import type { AppStateController } from '../state/index.ts';
 import { IdeaCard } from './IdeaCard.tsx';
-import { CloseIcon, SearchIcon } from './Icons.tsx';
+import { CloseIcon, LinkIcon } from './Icons.tsx';
 
 interface MatchViewProps {
   controller: AppStateController;
@@ -440,7 +440,7 @@ export function MatchView({
                 void handleCopyShareLink();
               }}
             >
-              <SearchIcon />
+              <LinkIcon />
               <span>Copy share link</span>
             </button>
           ) : null}

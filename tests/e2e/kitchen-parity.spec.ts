@@ -137,8 +137,22 @@ test.describe('Layer 4: Kitchen Ergonomics, Desktop/Mobile Parity & WCAG 2.2 AA'
     await undoBtn.click();
     await expect(dismissButtons).toHaveCount(initialCount);
 
-    // 5. Navigate across Saved, Pantry, and Safety & Prefs views
+    // 5. Navigate across Saved, Pantry, and Safety & Prefs views (with active badge)
     const nav = page.locator('nav[aria-label="Primary"]:visible');
+    await page.getByRole('button', { name: /^save /i }).first().click();
+    await expect(nav.getByRole('button', { name: /saved\s+1/i })).toBeVisible();
+
+    const navIconSizes = await nav.locator('svg').evaluateAll((svgs) =>
+      svgs.map((el) => {
+        const rect = el.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      }),
+    );
+    expect(navIconSizes.length).toBeGreaterThan(0);
+    for (const size of navIconSizes) {
+      expect(size.width).toBeGreaterThanOrEqual(16);
+      expect(size.height).toBeGreaterThanOrEqual(16);
+    }
 
     await nav.getByRole('button', { name: /saved/i }).click();
     await assertNoHorizontalOverflow(page);

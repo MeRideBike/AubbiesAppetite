@@ -5,15 +5,55 @@ import { formatKitchenQuantity, scaleIngredientLine } from '../../src/engine';
 describe('Layer 1: Batch Scaling & Kitchen Fraction Formatting (BR-05)', () => {
   it.each([
     [0.25, '1/4'],
+    [1 / 6, '1/6'],
     [0.33, '1/3'],
     [0.5, '1/2'],
     [0.67, '2/3'],
     [0.75, '3/4'],
+    [5 / 6, '5/6'],
     [1, '1'],
     [1.5, '1 1/2'],
     [2.25, '2 1/4'],
   ])('formats %s as kitchen fraction "%s"', (value, expected) => {
     expect(formatKitchenQuantity(value)).toBe(expected);
+  });
+
+  it('scales 1/3 cup at 0.5x to "1/6 cup" and pluralizes/singularizes countable units', () => {
+    const base: IdeaIngredientLine = {
+      ingredientId: 'cream',
+      displayName: 'Cream',
+      quantity: 1 / 3,
+      unit: 'cup',
+      role: 'hero_leftover',
+      allergens: ['dairy'],
+      dietaryFlags: ['vegetarian'],
+    };
+
+    const halfThird = scaleIngredientLine(base, 0.5);
+    expect(halfThird.formattedQuantity).toBe('1/6');
+    expect(halfThird.unit).toBe('cup');
+
+    const garlicClove: IdeaIngredientLine = {
+      ingredientId: 'garlic',
+      displayName: 'Garlic',
+      quantity: 1,
+      unit: 'clove',
+      role: 'extra_addition',
+      allergens: [],
+      dietaryFlags: ['vegetarian', 'vegan'],
+    };
+    expect(scaleIngredientLine(garlicClove, 2).formattedQuantity).toBe('2');
+    expect(scaleIngredientLine(garlicClove, 2).unit).toBe('cloves');
+    expect(scaleIngredientLine(garlicClove, 1).unit).toBe('clove');
+
+    const twoCups: IdeaIngredientLine = { ...base, quantity: 2, unit: 'cups' };
+    expect(scaleIngredientLine(twoCups, 0.5).formattedQuantity).toBe('1');
+    expect(scaleIngredientLine(twoCups, 0.5).unit).toBe('cup');
+    expect(scaleIngredientLine(twoCups, 1).unit).toBe('cups');
+
+    for (const unit of ['tbsp', 'tsp', 'oz', 'large']) {
+      expect(scaleIngredientLine({ ...base, quantity: 1, unit }, 2).unit).toBe(unit);
+    }
   });
 
   it('scales numeric ingredient lines proportionally for 0.5x, 1x, and 2x', () => {

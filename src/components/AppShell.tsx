@@ -105,18 +105,13 @@ export function AppShell({
               type="button"
               className="nav-btn"
               aria-current={activeView === 'saved' ? 'page' : undefined}
-              aria-label={
-                savedCount > 0 ? `Saved (${savedCount})` : 'Saved'
-              }
               onClick={() => onSelectView('saved')}
             >
               <span className="nav-btn-inner">
                 <BookmarkIcon />
-                <span>Saved</span>
+                <span>Saved</span>{' '}
                 {savedCount > 0 ? (
-                  <span className="nav-count" aria-hidden="true">
-                    {savedCount}
-                  </span>
+                  <span className="nav-count">{savedCount}</span>
                 ) : null}
               </span>
             </button>
@@ -137,19 +132,15 @@ export function AppShell({
               type="button"
               className="nav-btn"
               aria-current={activeView === 'safety' ? 'page' : undefined}
-              aria-label={
-                activeSafetyCount > 0
-                  ? `Safety (${activeSafetyCount} active)`
-                  : 'Safety'
-              }
               onClick={() => onSelectView('safety')}
             >
               <span className="nav-btn-inner">
                 <ShieldIcon />
-                <span>Safety</span>
+                <span>Safety</span>{' '}
                 {activeSafetyCount > 0 ? (
-                  <span className="nav-count" aria-hidden="true">
+                  <span className="nav-count">
                     {activeSafetyCount}
+                    <span className="sr-only"> active</span>
                   </span>
                 ) : null}
               </span>
